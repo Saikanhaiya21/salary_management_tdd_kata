@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: %i[show update destroy]
+  before_action :set_employee, only: %i[show update destroy calculate_salary]
 
 	def index
     render json: Employee.all
@@ -14,7 +14,7 @@ class EmployeesController < ApplicationController
     if employee.save
       render json: employee, status: :created
     else
-      render json: { errors: employee.errors }, status: :unprocessable_entity
+      render json: { errors: employee.errors }, status: :unprocessable_content
     end
   end
 
@@ -22,7 +22,7 @@ class EmployeesController < ApplicationController
     if @employee.update(employee_params)
       render json: @employee
     else
-      render json: { errors: @employee.errors }, status: :unprocessable_entity
+      render json: { errors: @employee.errors }, status: :unprocessable_content
     end
   end
 
@@ -30,6 +30,11 @@ class EmployeesController < ApplicationController
     @employee.destroy
     head :no_content
   end
+
+	def calculate_salary
+		result = SalaryCalculator.new(@employee).call
+		render json: result
+	end
 
   private
 
