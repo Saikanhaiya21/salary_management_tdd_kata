@@ -1,0 +1,1 @@
+# salary_management_tdd_kata
