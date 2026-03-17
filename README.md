@@ -30,8 +30,8 @@ A Ruby on Rails API for managing employees and calculating salaries with country
 ### Clone the repository
 
 ```bash
-git clone https://github.com/incubyte-hiring/incubyte-sm-kata-Saikanhaiya21.git
-cd incubyte-sm-kata-Saikanhaiya21
+git clone https://github.com/Saikanhaiya21/salary_management_tdd_kata.git
+cd salary_management_tdd_kata.git
 
 ```
 
